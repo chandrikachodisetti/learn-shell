@@ -1,5 +1,6 @@
 #!/bin/bash
 
-do  IFS=read -r line
+while IFS=read -r line
+do  
     echo "$line"
 done < 2.conversation.sh

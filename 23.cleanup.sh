@@ -20,3 +20,5 @@ fi
 if [ ! -d "$source_dir" ]; then
    echo -e  "${R}ERROR:: THIS $source_dir DOES NOT EXIST${N}"
 fi
+
+echo "scanning files older than $days in $source_dir"

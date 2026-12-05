@@ -26,6 +26,7 @@ files_to_delete="$(find . $source_dir -name "*.log" -type f -mtime +$days)"
 
 if [ -z "files_to_delete" ]; then
     echo "in this $source_dir no file found"
+    exit 0
 fi
 
 

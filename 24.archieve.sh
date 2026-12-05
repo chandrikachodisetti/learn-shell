@@ -37,7 +37,7 @@ if [ -z "$files_to_archieve" ]; then
 fi
 timestamp=$(date +%Y-%m-%d-%H-%M-%S)
 
-file_name="desti_dir/logs-$timestamp tar.gz"
+file_name="$desti_dir/logs-$timestamp tar.gz"
 
 tar -czf $file_name $files_to_archieve
 

@@ -2,9 +2,13 @@
 
 source_dir=$1
 days=${2:-14}
+R="\e[31m"
+G="\e[32m"
+Y="\e[33m"
+N="\e[0m"
 
 usage(){
-   echo "usage:: $0 [source_dir ] or taking default days(14)]"
+   echo "${R}usage:: $0 [source_dir ] or [taking default days(14)${N}]"
    exit 1
 }
 
@@ -12,3 +16,4 @@ if [ -z $source_dir ]; then
     echo "ERROR:: missing parameters"
     usage
 fi
+

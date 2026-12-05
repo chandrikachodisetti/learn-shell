@@ -25,7 +25,7 @@ echo "scanning files older than $days in $source_dir"
 files_to_delete="$(find $source_dir -name "*.log" -type f -mtime +$days)"
 
 if [ -z "files_to_delete" ]; then
-    echo "in this $source_dir no file found"
+    echo "in this $source_dir no file found older than $days"
     exit 0
 fi
 

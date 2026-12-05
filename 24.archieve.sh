@@ -28,3 +28,10 @@ if [ ! -d "$desti_dir" ]; then
    exit 1
 fi
 
+echo "scanning files older than $days days  in $source_dir"
+files_to_archieve="$(find $source_dir -name "*.log" -type f -mtime +$days)"
+
+if [ -z "$files_to_archieve" ]; then
+    echo " no log file found older than $days"
+    exit 0
+fi

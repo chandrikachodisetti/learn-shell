@@ -22,5 +22,10 @@ if [ ! -d "$source_dir" ]; then
 fi
 
 echo "scanning files older than $days in $source_dir"
-files_to_deelete="$(find . -name "*.log" -type f -mtime +14)"
+files_to_delete="$(find . $source_dir -name "*.log" -type f -mtime +$days)"
+
+if [ -z "files_to_delete" ]; then
+    echo "in this $source_dir no file found"
+
+
 

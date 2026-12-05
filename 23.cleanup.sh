@@ -32,6 +32,8 @@ fi
 while IFS= read -r line
 do  
     echo "files is going to deleted :$line"
+    rm -f $line 
+    echo "files deleted sucessfully:$line"
 done <<< "$files_to_delete"
 
 

@@ -29,4 +29,9 @@ if [ -z "files_to_delete" ]; then
     exit 0
 fi
 
+while IFS= read -r line
+do  
+    echo "files is going to deleted ::$line"
+done <<< "files_to_delete"
+
 

@@ -32,6 +32,23 @@ echo "scanning files older than $days days  in $source_dir"
 files_to_archieve="$(find $source_dir -name "*.log" -type f -mtime +$days)"
 
 if [ -z "$files_to_archieve" ]; then
-    echo " no log file found older than $days"
+    echo " no log file found older than $days days"
     exit 0
 fi
+timestamp=$(date +%Y-%m-%d-%H-%M-%S)
+
+file_name="desti_dir/logs-$timestamp tar.gz"
+
+tar -czf $file_name $files_to_archieve
+
+if [$? -ne 0 ]; then
+   echo "logs archival is failed"
+else 
+   echo "logs archival is success"
+fi
+while IFS= read -r line
+do  
+    echo "files is going to deleted :$line"
+    rm -f $line 
+    echo "files deleted sucessfully:$line"
+done <<< "$files_to_delete"

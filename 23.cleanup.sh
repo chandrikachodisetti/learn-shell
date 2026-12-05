@@ -17,3 +17,6 @@ if [ -z "$source_dir" ]; then
     usage
 fi
 
+if [ ! -d "$source_dir" ]; then
+   echo -e  "{R}ERROR:: THIS DIRECTORY DOES NOT EXIST{N}"
+fi

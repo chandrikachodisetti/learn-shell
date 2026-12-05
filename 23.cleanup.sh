@@ -8,11 +8,11 @@ Y="\e[33m"
 N="\e[0m"
 
 usage(){
-   echo "${R}usage:: $0 [source_dir ] or [taking default days(14)${N}]"
+   echo -e "${R}usage:: $0 [source_dir ] or [taking default days(14)${N}]"
    exit 1
 }
 
-if [ -z $source_dir ]; then
+if [ -z "$source_dir" ]; then
     echo "ERROR:: missing parameters"
     usage
 fi

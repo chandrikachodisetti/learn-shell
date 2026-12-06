@@ -39,13 +39,14 @@ timestamp=$(date +%Y-%m-%d-%H-%M-%S)
 
 file_name="$desti_dir/logs-$timestamp.tar.gz"
 
-tar -czf $file_name $files_to_archieve
+tar -czf  $file_name $files_to_archieve
 
-if [$? -ne 0 ]; then
+if [ $? -ne 0 ]; then
    echo "logs archival is failed"
 else 
    echo "logs archival is success"
 fi
+
 while IFS= read -r line
 do  
     echo "files is going to deleted :$line"

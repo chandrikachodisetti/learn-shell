@@ -11,4 +11,5 @@ if [ "$usage" -ge "$usage_threshold" ]; then
   echo -e message+="high disk usage on $partition : $usage"
 fi
 done <<< $disk_usage
+ echo -e "message"
 

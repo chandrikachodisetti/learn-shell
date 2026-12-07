@@ -1,6 +1,6 @@
 #!/bin/bash
 
-disk_usage=(df -HT)
+disk_usage=(df -HT | grep -v Filesystem)
 
 while IFS= read -r line
 do  

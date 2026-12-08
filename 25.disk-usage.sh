@@ -2,6 +2,7 @@
 
 disk_usage=$(df -HT | grep -v Filesystem)
 usage_threshold=20
+server_ip=$(http://169.254.169.254/latest/meta-data/local-ipv4)
 
 while IFS= read -r line
 do  
@@ -11,5 +12,6 @@ if [ "$usage" -ge "$usage_threshold" ]; then
    message+="high disk usage on $partition : $usage \n"
 fi
 done <<< $disk_usage
- echo -e "$message"
+ echo -e "$message
 
+sh mail.sh "devops_team" "$server_ip" "high disk usage" "$message"  "chandrikachodisetti14@gmail.com" "warning : high disk usage alert"

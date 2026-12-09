@@ -9,9 +9,9 @@ do
     usage=$(echo $line | awk '{print $6}'| cut -d "%" -f1)
     partition=$(echo $line | awk '{print $7}')
 if [ "$usage" -ge "$usage_threshold" ]; then
-   message+="high disk usage on $partition : $usage \n"
+   message+="high disk usage on $partition : $usage <br>"
 fi
 done <<< $disk_usage
- echo -e "$message
+ #echo -e "$message
 
 sh mail.sh "devops_team" "$server_ip" "high disk usage" "$message"  "chandrikachodisetti14@gmail.com" "warning : high disk usage alert"
